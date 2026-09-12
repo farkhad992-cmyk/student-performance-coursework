@@ -1,0 +1,23 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Базы данных и локальные данные
+data/*.db
+data/*.sqlite3
+
+# Снимки экрана и временные файлы
+*.png
+*.jpg
+!docs/*.png
+
+# Настройки редакторов
+.idea/
+.vscode/
+*.swp
