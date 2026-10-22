@@ -100,8 +100,13 @@ class MainWindow(tk.Tk):
         self.tree = ttk.Treeview(card, columns=columns, show="headings",
                                  selectmode="browse")
         for key, (title, sort_key, width, anchor) in headings.items():
-            command = (lambda k=sort_key: self._sort_by(k)) if sort_key else None
-            self.tree.heading(key, text=title, command=command)
+            if sort_key:
+                self.tree.heading(
+                    key, text=title,
+                    command=lambda k=sort_key: self._sort_by(k),
+                )
+            else:
+                self.tree.heading(key, text=title)
             self.tree.column(key, width=width, anchor=anchor,
                              stretch=(key == "name"))
         self.tree.tag_configure("low", foreground="#B42318")
