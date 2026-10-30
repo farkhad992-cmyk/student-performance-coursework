@@ -1,0 +1,11 @@
+[project]
+name = "student-performance"
+version = "1.0.0"
+description = "Учёт успеваемости студентов по курсу"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pycodestyle]
+max-line-length = 79
+exclude = [".git", "__pycache__", ".venv", "venv"]
