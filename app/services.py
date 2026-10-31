@@ -66,7 +66,9 @@ class PerformanceService:
     def group_statistics(self, group_id: int | None = None) -> dict:
         """Сводные показатели по выборке."""
         rows = self.summary(group_id)
-        averages = [row["average_score"] for row in rows if row["average_score"]]
+        averages = [
+            row["average_score"] for row in rows if row["average_score"]
+        ]
         return {
             "students": len(rows),
             "average": round(sum(averages) / len(averages), 1) if averages
@@ -135,7 +137,9 @@ class PerformanceService:
         if self.students.get(student_id) is None:
             raise ValueError("Выбранный студент не найден.")
         if int(points) < 0:
-            raise ValueError("Баллы за достижение не могут быть отрицательными.")
+            raise ValueError(
+                "Баллы за достижение не могут быть отрицательными."
+            )
         return self.achievements.add(student_id, title, int(points),
                                      happened or date.today().isoformat())
 

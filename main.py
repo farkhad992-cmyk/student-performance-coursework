@@ -31,7 +31,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     base_dir = Path(__file__).resolve().parent
-    db_path = Path(args.db) if args.db else base_dir / "data" / "performance.db"
+    if args.db:
+        db_path = Path(args.db)
+    else:
+        db_path = base_dir / "data" / "performance.db"
 
     db = Database(db_path)
     db.init_schema()
